@@ -235,7 +235,7 @@ function hotspot(pts,label,cls,fn){const a=document.createElementNS(NS,'a');a.se
   const p=document.createElementNS(NS,'polygon');p.setAttribute('points',pts.map(p=>p.join(',')).join(' '));a.appendChild(p);svg.appendChild(a);
   a.addEventListener('click',e=>{e.preventDefault();fn();});return a;}
 [{"k": "record", "label": "A surprise!", "q": [[452, 185], [953, 182], [966, 602], [468, 609]]}, {"k": "talk", "label": "Watch my talk", "q": [[1095, 144], [1663, 142], [1665, 890], [1110, 890]]}, {"k": "about", "label": "About me", "q": [[462, 715], [1007, 717], [1014, 1431], [473, 1426]]}, {"k": "studio", "label": "Read my essays", "q": [[1103, 1008], [1793, 1010], [1791, 1531], [1105, 1533]]}, {"k": "class", "label": "Take my class", "q": [[2367, 131], [2915, 129], [2909, 860], [2357, 864]]}, {"k": "substack", "label": "My design studio", "q": [[2391, 978], [2893, 976], [2891, 1357], [2394, 1360]]}].forEach(f=>{const LINK={substack:'https://www.surpriseanddelightstudios.com'};
-  const a=hotspot(f.q,f.label,'frame',()=>f.k==='about'?(location.href='about.html'):f.k==='studio'?openEssays():LINK[f.k]?window.open(LINK[f.k],'_blank','noopener'):open_(f.k==='class'?'Take my Design Thinking class':f.label,null,f.k));
+  const a=hotspot(f.q,f.label,'frame',()=>f.k==='about'?(location.href='about.html'):f.k==='class'?(location.href='january/'):f.k==='studio'?openEssays():LINK[f.k]?window.open(LINK[f.k],'_blank','noopener'):open_(f.k==='class'?'Take my Design Thinking class':f.label,null,f.k));
   const el=room.querySelector('[data-key="'+f.k+'"]'); a.addEventListener('mouseenter',()=>el&&el.classList.add('on')); a.addEventListener('mouseleave',()=>el&&el.classList.remove('on'));});
 const hot={"cheetah": [[0, 1440], [352, 1440], [352, 2140], [0, 2140]], "banker": [[3085, 1720], [3480, 1720], [3480, 1875], [3085, 1875]]};
 Object.entries(hot).forEach(([k,pts])=>hotspot(pts,'Turn the lamp off or on','switch',()=>room.classList.toggle('off-'+k)));
@@ -273,7 +273,7 @@ function esRead(k){const d=ESSAYS[k];
 function openEssays(){document.getElementById('dt').textContent='';document.getElementById('dp').textContent='';
   dlg.classList.remove('wide');dlg.classList.add('essays');esHome();dlg.showModal();dlg.scrollTop=0;}
 dlg.addEventListener('close',()=>dlg.classList.remove('essays'));
-const GO={essays:openEssays,talk:()=>open_('Watch my talk',null,'talk'),class:()=>open_('Take my Design Thinking class',null,'class'),record:()=>open_('A surprise!',null,'record'),hello:()=>open_('Say hello',null,'hello')};
+const GO={essays:openEssays,talk:()=>open_('Watch my talk',null,'talk'),class:()=>{location.href='january/'},record:()=>open_('A surprise!',null,'record'),hello:()=>open_('Say hello',null,'hello')};
 document.querySelectorAll('.mlist [data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();GO[a.dataset.go]();}));
 if(location.hash==='#hello') open_('Say hello',null,'hello');
 if(location.hash==='#edit') document.body.classList.add('edit');
